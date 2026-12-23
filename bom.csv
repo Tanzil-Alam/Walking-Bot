@@ -1,0 +1,10 @@
+name,description,price
+Arduino Nano (ATmega328P),5V AVR microcontroller board (or compatible clone) for running the Otto firmware,$4.50
+SG90 Micro Servo (4x),"9g micro servo motors for Left Leg (D2), Right Leg (D3), Left Foot (D4), and Right Foot (D5)",$8.00
+HC-SR04 Ultrasonic Sensor,"Distance sensor for proximity detection and Serial reporting (TRIG D8, ECHO D9)",$1.50
+Passive/Active Buzzer,Piezo buzzer for startup tone and hand/obstacle proximity alerts (D13),$0.50
+Battery Pack / Holder (4x AA),External power supply for servos with shared GND to avoid USB brownouts,$2.00
+Jumper Wires (M-F / M-M set),"Connecting wires for servos, HC-SR04, buzzer, and power rails",$2.00
+Mini USB Cable,Cable for flashing firmware and viewing Serial Monitor at 9600 baud,$1.50
+3D-Printed Otto Chassis,"Body, head, legs, and feet frame parts (or DIY cardboard/acrylic enclosure)",$5.00
+Total (Estimated),Approximate total cost for one complete Otto Low-Power Walker build,$25.00
