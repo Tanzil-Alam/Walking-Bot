@@ -66,11 +66,10 @@ The hardest part was balancing speed against current limits and servo polarity. 
 
 ## Demo
 
-`https://example.com/otto-low-power-walker-demo`
-
+youtube.com/shorts/OopO36XcfXs?feature=share
 ## Image
 
-`![Otto Low-Power Walker Screenshot](https://example.com/otto-screenshot.png)`
+<img width="715" height="1600" alt="WhatsApp Image 2026-12-22 at 2 49 32 PM" src="https://github.com/user-attachments/assets/7d248fa0-24b2-42a8-9443-5bdff1def587" />
 
 ## Thank you
 
