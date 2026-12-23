@@ -2,6 +2,10 @@
 
 Otto Low-Power Walker is a standalone Arduino bipedal robot firmware built for constrained power supplies without external Otto libraries. It drives four servos sequentially under a strict single-motor attach-and-detach schedule, prints ultrasonic distances over Serial, beeps on proximity, and accepts live calibration commands.
 
+## Get the 3D Model
+
+https://www.printables.com/model/31955-otto-diy-build-your-own-robot
+
 ## Features
 
 1. Zero external library dependencies—uses only the built-in `Servo.h` library.
