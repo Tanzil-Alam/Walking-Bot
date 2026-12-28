@@ -1,80 +1,89 @@
-# Otto Low-Power Walker - Details
+# Walking-Bot
 
-Otto Low-Power Walker is a standalone Arduino bipedal robot firmware built for constrained power supplies without external Otto libraries. It drives four servos sequentially under a strict single-motor attach-and-detach schedule, prints ultrasonic distances over Serial, beeps on proximity, and accepts live calibration commands.
+This is my small walking robot. It uses an Arduino Nano, 4 SG90 servos,
+an HC-SR04 ultrasonic sensor and a buzzer.
 
-## Get the 3D Model
-
+The body is Otto DIY. I did not design the body myself. The model is here:
 https://www.printables.com/model/31955-otto-diy-build-your-own-robot
 
-## Features
+Otto DIY is CC BY-SA. Credit goes to HP Robots Otto / the Otto DIY makers.
 
-1. Zero external library dependencies—uses only the built-in `Servo.h` library.
-2. Strict one-servo-at-a-time attach/detach scheduler to prevent simultaneous current spikes and brownouts.
-3. Auto-start forward walking (`W`) on boot after homing and a startup buzzer tone.
-4. Bidirectional walking (`W` forward, `S` backward) with `INVERT_WALK_DIR` and per-servo polarity flags.
-5. Per-joint trim offsets (`trimLeftLeg`, `trimRightLeg`, `trimLeftFoot`, `trimRightFoot`) for physical alignment.
-6. Live Serial Monitor motor angle control (`L`, `R`, `LF`, `RF`, `ALL <0-180>`).
-7. One-command homing (`H`), stop-and-home (`STOP`), and full detach (`OFF`).
-8. Continuous HC-SR04 distance reporting with toggleable auto-print (`A`) and single-shot read (`D`).
-9. Configurable hand/obstacle proximity beep with cooldown (`OBSTACLE_CM`, `BEEP_COOLDOWN_MS`).
-10. Optional `AUTO_STOP_ON_OBSTACLE` toggle so power issues can be isolated from sensor stops.
-11. Adjustable stride amplitudes (`LEG_AMP`, `FOOT_AMP`) and travel wait timing (`MOVE_WAIT_MS`).
+## Why I wrote the code like this
 
-## Components
+My robot was restarting when all servos moved together. The power was not
+strong enough. So in my code I move only one servo at a time. I attach it,
+move it, then detach it. This is slower, but my robot does not restart.
 
-- Microcontroller board (Arduino Nano or compatible 5V AVR board)
-- 4x micro servos (SG90 or MG90S) for Left Leg, Right Leg, Left Foot, and Right Foot
-- 1x HC-SR04 ultrasonic distance sensor
-- 1x active or passive buzzer
-- Battery pack with common ground (plus USB cable for flashing and Serial Monitor)
-- Jumper wires / Otto shield or custom breakout
+The robot starts walking when I turn it on. If something comes close to the
+ultrasonic sensor, the buzzer beeps.
 
-## Connections
+## Wiring
 
-| Component Pin | Board Pin | Notes |
-| :--- | :--- | :--- |
-| Left Leg Servo Signal | D2 | Attach/detach managed in firmware |
-| Right Leg Servo Signal | D3 | Attach/detach managed in firmware |
-| Left Foot Servo Signal | D4 | Attach/detach managed in firmware |
-| Right Foot Servo Signal | D5 | Attach/detach managed in firmware |
-| Ultrasonic TRIG | D8 | 10 us trigger pulse |
-| Ultrasonic ECHO | D9 | Echo pulse measured via `pulseIn` |
-| Buzzer (+) | D13 | Buzzer (-) to GND |
-| Servo VCC / GND | Battery + / GND | Share GND with board; avoid USB-only walking |
-| HC-SR04 VCC / GND | 5V / GND | Use 3.3V-safe sensor/divider on 3.3V boards |
+| Part | Pin |
+|---|---|
+| Left leg servo signal | D2 |
+| Right leg servo signal | D3 |
+| Left foot servo signal | D4 |
+| Right foot servo signal | D5 |
+| HC-SR04 TRIG | D8 |
+| HC-SR04 ECHO | D9 |
+| Buzzer + | D13 |
+| Buzzer - | GND |
+| Servo red wires | Battery + |
+| Servo brown/black wires | Battery - and Nano GND |
+| HC-SR04 VCC | Nano 5V |
+| HC-SR04 GND | GND |
 
-## Setup
+See `docs/schematic.svg` for the drawing and `docs/wiring.md` for notes.
 
-### Download
-1. Clone or download this repository to your local machine.
-2. Open the `.ino` sketch in Arduino IDE (with the built-in `Servo` library available).
-3. Connect your board over USB, select the proper board and COM port, and upload.
-4. Open Serial Monitor at `9600` baud with `Newline` or `Both NL & CR` line endings to verify `DIST:` readings and test `H`, `L`, `R`, `LF`, `RF`, and `OFF`.
+Important: do not power 4 servos from USB only. Use the battery pack for
+the servos. Battery GND and Nano GND must be connected together.
 
-### Update
-1. Pull the latest changes (`git pull`) or replace the local `.ino` file with the updated release.
-2. Re-apply your custom `trim*`, `dir*`, and `INVERT_WALK_DIR` constants if you did not isolate them in a separate header.
-3. Re-compile and upload to the board.
+## Upload the code
 
-## My Idea
+1. Open `firmware/WalkingBot/WalkingBot.ino` in Arduino IDE.
+2. Select Arduino Nano and the right COM port.
+3. Upload.
+4. Open Serial Monitor at 9600 baud.
 
-The idea started from wanting a working Otto bipedal walk on a tight power budget without getting blocked by library installation issues. By forcing one motor at a time and exposing raw servo angles plus distance logs over Serial, the firmware doubles as both a calibration bench and a low-power walker.
+Commands I use for testing:
 
-## AI Usage
+- `W` walk forward
+- `S` walk backward
+- `STOP` stop and go to home position
+- `H` home position
+- `OFF` detach servo
+- `D` read distance one time
+- `A` turn auto distance print on/off
+- `L 90`, `R 90`, `LF 90`, `RF 90` move one servo to an angle
 
-AI was used to draft and iterate the standalone `Servo.h` gait logic, the single-motor attach/detach manager, Serial command parsing, direction-inversion toggles, and this documentation. All pin mappings, trim values, polarity flips, and hardware power behavior were verified against the physical build.
+If your robot walks backward when you press `W`, change `INVERT_WALK_DIR`
+in the code. If one leg is not straight at 90, change its trim value.
 
-## Struggles
+## Parts and cost
 
-The hardest part was balancing speed against current limits and servo polarity. Early staggered/detached loops either moved way too slowly because of per-step delays or walked backward due to mirrored horn mounting, requiring careful tuning of `MOVE_WAIT_MS`, stride amplitudes, and per-servo direction signs.
+See `BOM.csv`. I added a buy link for every part.
+
+For the 3D print, Otto says all parts use about 100 g PLA. Print Legion
+charges $50 per kg, so 100 g is about $5. Shipping is extra.
+Print Legion page: https://printlegion.hackclub.com/docs/organizers
+
+## Folders
+
+- `firmware/` - Arduino code
+- `CAD/STL/` - STL files for printing
+- `CAD/STEP/` - STEP file
+- `CAD/SOURCE/` - notes about the original CAD source
+- `docs/` - schematic and wiring notes
+- `BOM.csv` - parts list with links and prices
 
 ## Demo
 
-youtube.com/shorts/OopO36XcfXs?feature=share
-## Image
+https://youtube.com/shorts/OopO36XcfXs?feature=share
 
-<img width="715" height="1600" alt="WhatsApp Image 2026-12-22 at 2 49 32 PM" src="https://github.com/user-attachments/assets/7d248fa0-24b2-42a8-9443-5bdff1def587" />
+## AI use
 
-## Thank you
-
-Thanks for reviewing this project—bye, and happy building!
+I used AI help while fixing problems and writing parts of this project.
+I tested the robot myself and changed the values for my build.
+<!-- TODO before shipping: edit this section in your own words and say
+exactly what AI helped with and what you wrote/tested yourself. -->
