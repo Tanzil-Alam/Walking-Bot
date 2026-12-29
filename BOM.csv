@@ -1,13 +1,14 @@
-Item,Qty,Unit price (BDT),Total (BDT),Buy link,Notes
-Arduino Nano (ATmega328P),1,370.05,370.05,https://techshopbd.com/product/arduino-nano,Main board. Check USB port type before buying.
-SG90 micro servo 180 degree,4,140,560,https://store.roboticsbd.com/motor/20-servo-motor-micro-sg90-180-degree-rotation-robotics-bangladesh.html,Left leg D2 / right leg D3 / left foot D4 / right foot D5.
-HC-SR04 ultrasonic sensor,1,140,140,https://store.roboticsbd.com/sensors/22-ultrasonic-sonar-sensor-hc-sr04-robotics-bangladesh.html,TRIG D8 / ECHO D9.
-Passive buzzer module,1,60.04,60.04,https://techshopbd.com/product/low-level-trigger-passive-buzzer-module,Signal D13. TODO: confirm this matches the buzzer in the build; if a bare buzzer was used replace this row.
-AA battery holder 4S,1,65,65,https://store.roboticsbd.com/components/765-aa-battery-holder-4s-robotics-bangladesh.html,Holds 4 AA cells. Batteries not included.
-AA alkaline battery 1.5V,4,30,120,https://electronics.com.bd/sunlight-aa-battery,TODO: confirm battery type used in the build.
-Jumper wires 40 pcs 20cm,1,99,99,https://store.roboticsbd.com/robotics-parts/31-1-jumper-wire-40-pcs-set-20cm-robotics-bangladesh.html,Choose male-female / female-female as needed.
-Mini USB cable 1m,1,120,120,https://test12.roboticsbd.com/communication-module/621-usb-to-mini-usb-cable-1m-arduino-nano-robotics-bangladesh.html,For uploading code. Listed out of stock when checked 2026-12-28; any Mini-B data cable works.
-3D printed Otto body set (PLA approx 100 g),1,,,https://www.printables.com/model/31955-otto-diy-build-your-own-robot,"Print Legion: $50 per kg, so 100 g = $5.00. Shipping extra. Rate source: https://printlegion.hackclub.com/docs/organizers"
-Arduino Nano I/O expansion shield (OPTIONAL - not in total),1,350,,https://test12.roboticsbd.com/arduino-shield/987-arduino-nano-io-extension-shield-robotics-bangladesh.html,TODO: keep this row only if the shield is in the build; if yes move 350 into the total.
-TOTAL electronics (BDT),,,1534.09,,"Sum of rows above except print and optional shield. Prices checked 2026-12-28 and can change."
-TOTAL 3D print (USD),,,5.00 USD,https://printlegion.hackclub.com/docs/organizers,100 g x $50/kg. Shipping not included.
+Item,Qty,Unit price (USD),Total (USD),Buy link,Notes
+Arduino Nano (ATmega328P),1,2.65,2.65,https://www.aliexpress.com/s/spot/article/arduino_nano_atmega328p_no_header_3551962292,"AliExpress USD. Main board. Check USB port type and header type before buying; listed price checked 2026-12-29 via search, recheck variant/promo/shipping at checkout."
+SG90 micro servo 180 degree,4,1.29,5.16,https://www.aliexpress.com/w/wholesale-sg90.html,"AliExpress USD, per-piece price from 20 pcs listing ($25.77). Left leg D2 / right leg D3 / left foot D4 / right foot D5. Recheck pack size/variant/shipping at checkout."
+HC-SR04 ultrasonic sensor,1,1.75,1.75,https://www.aliexpress.com/store/1101203370/pages/all-items.html?productGroupId=513746340&storeId=1101203370&sortType=bestmatch_sort&shop_sortType=bestmatch_sort,"AliExpress USD. TRIG D8 / ECHO D9. Recheck variant/shipping at checkout."
+Passive buzzer module,1,0.45,,https://www.aliexpress.com/w/wholesale-ky-006-passive-buzzer.html,"AliExpress USD reference only (10 pcs lot $4.49), EXCLUDED from total. Signal D13. TODO Sir-only: confirm this matches the buzzer in the build; if a bare buzzer was used replace this row."
+AA battery holder 4S,1,1.09,1.09,https://www.aliexpress.com/store/1103375307,"AliExpress USD. Select 4-slot variant with wire leads/switch. Holds 4 AA cells, batteries not included. Recheck variant/shipping at checkout."
+AA alkaline battery 1.5V,4,,,https://www.aliexpress.com/w/wholesale-aa-batteries.html,"AliExpress USD, EXCLUDED from total: pack sizes/prices vary and battery type is TODO Sir-only to confirm. Buy 4 AA 1.5V cells."
+Jumper wires 40 pcs 20cm,1,1.09,1.09,https://www.aliexpress.com/store/1101203370/pages/all-items.html?productGroupId=513999686&storeId=1101203370&sortType=bestmatch_sort&shop_sortType=bestmatch_sort,"AliExpress USD. Choose male-female / female-female as needed. Recheck variant/shipping at checkout."
+Mini USB cable 1m,1,0.97,0.97,https://www.aliexpress.com/w/wholesale-usb-b-type-mini.html,"AliExpress USD. For uploading code; any Mini-B data cable works, check Nano USB type first. Recheck length/variant/shipping at checkout."
+3D printed Otto body set (PLA approx 100 g),1,5.00,5.00,https://www.printables.com/model/31955-otto-diy-build-your-own-robot,"Print Legion: $50 per kg, so 100 g = $5.00. Shipping extra. Rate source: https://printlegion.hackclub.com/docs/organizers Otto DIY CC BY-SA, credit HP Robots Otto / Otto DIY makers."
+Arduino Nano I/O expansion shield (OPTIONAL - not in total),1,,,https://tr.aliexpress.com/w/wholesale-arduino-nano-expansion-shield.html,"AliExpress USD, EXCLUDED from total. TODO Sir-only: keep this row only if the shield is in the build; price it then."
+TOTAL electronics confirmed (USD),,,12.71,,"Sum of confirmed AliExpress rows above, excluding buzzer (unconfirmed), AA batteries (unconfirmed/pack varies), print, and optional shield. Prices checked 2026-12-29 via search and can change; shipping excluded."
+TOTAL 3D print (USD),,,5.00,https://printlegion.hackclub.com/docs/organizers,"100 g x $50/kg Print Legion. Shipping not included."
+TOTAL confirmed electronics + print (USD),,,17.71,,"12.71 + 5.00. Not a complete build cost until buzzer and AA batteries are confirmed/priced. Shipping excluded."
