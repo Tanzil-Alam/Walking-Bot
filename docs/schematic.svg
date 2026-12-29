@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" font-family="Arial, sans-serif">
+<rect width="1200" height="760" fill="white"/>
+<text x="40" y="45" font-size="28" font-weight="bold">Walking-Bot wiring schematic</text>
+<text x="40" y="75" font-size="16">Arduino Nano + 4x SG90 + HC-SR04 + buzzer. Servo power from battery pack, common GND.</text>
+<!-- Nano -->
+<rect x="430" y="150" width="260" height="430" fill="#e8f4ff" stroke="black" stroke-width="2"/>
+<text x="500" y="185" font-size="22" font-weight="bold">Arduino Nano</text>
+<g font-size="17">
+<text x="450" y="230">D2  left leg signal</text>
+<text x="450" y="270">D3  right leg signal</text>
+<text x="450" y="310">D4  left foot signal</text>
+<text x="450" y="350">D5  right foot signal</text>
+<text x="450" y="410">D8  HC-SR04 TRIG</text>
+<text x="450" y="450">D9  HC-SR04 ECHO</text>
+<text x="450" y="510">D13 buzzer +</text>
+<text x="450" y="550">5V / GND</text>
+</g>
+<!-- Servos left -->
+<g font-size="16">
+<rect x="60" y="190" width="220" height="55" fill="#fff3d6" stroke="black"/><text x="80" y="223">SG90 left leg</text>
+<rect x="60" y="260" width="220" height="55" fill="#fff3d6" stroke="black"/><text x="80" y="293">SG90 right leg</text>
+<rect x="60" y="330" width="220" height="55" fill="#fff3d6" stroke="black"/><text x="80" y="363">SG90 left foot</text>
+<rect x="60" y="400" width="220" height="55" fill="#fff3d6" stroke="black"/><text x="80" y="433">SG90 right foot</text>
+</g>
+<g stroke="#d97706" stroke-width="2">
+<line x1="280" y1="217" x2="430" y2="222"/><line x1="280" y1="287" x2="430" y2="262"/>
+<line x1="280" y1="357" x2="430" y2="302"/><line x1="280" y1="427" x2="430" y2="342"/>
+</g>
+<text x="60" y="500" font-size="16">Each servo: orange/yellow = signal (above)</text>
+<text x="60" y="525" font-size="16">red = battery +   brown/black = GND</text>
+<!-- Right side -->
+<rect x="860" y="360" width="260" height="120" fill="#e9ffe9" stroke="black" stroke-width="2"/>
+<text x="900" y="395" font-size="20" font-weight="bold">HC-SR04</text>
+<g font-size="16"><text x="885" y="425">VCC -&gt; Nano 5V</text><text x="885" y="450">TRIG -&gt; D8, ECHO -&gt; D9</text><text x="885" y="475">GND -&gt; GND</text></g>
+<line x1="690" y1="405" x2="860" y2="420" stroke="#15803d" stroke-width="2"/>
+<line x1="690" y1="445" x2="860" y2="445" stroke="#15803d" stroke-width="2"/>
+<rect x="860" y="530" width="260" height="80" fill="#ffe9e9" stroke="black" stroke-width="2"/>
+<text x="930" y="565" font-size="20" font-weight="bold">Buzzer</text>
+<text x="900" y="592" font-size="16">+ -&gt; D13,  - -&gt; GND</text>
+<line x1="690" y1="505" x2="860" y2="560" stroke="#b91c1c" stroke-width="2"/>
+<!-- Battery -->
+<rect x="430" y="640" width="340" height="70" fill="#f3e8ff" stroke="black" stroke-width="2"/>
+<text x="470" y="670" font-size="19" font-weight="bold">4x AA battery pack</text>
+<text x="470" y="695" font-size="16">+ to servo red wires, - to common GND</text>
+<line x1="560" y1="580" x2="560" y2="640" stroke="black" stroke-width="2"/>
+<text x="40" y="735" font-size="16" font-weight="bold">Do not power 4 servos from USB only. Battery GND must join Nano GND.</text>
+</svg>
