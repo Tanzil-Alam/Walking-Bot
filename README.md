@@ -72,7 +72,7 @@ Print Legion page: https://printlegion.hackclub.com/docs/organizers
 
 - `firmware/` - Arduino code
 - `CAD/STL/` - STL files for printing
-- `CAD/STEP/` - STEP file
+- `CAD/` - STEP file
 - `CAD/SOURCE/` - original CAD source notes
 - `docs/` - schematic and wiring notes
 - `BOM.csv` - parts list with links and prices
