@@ -25,12 +25,6 @@ Notes from my build:
   but servo power should still come from the battery pack, not USB.
 - Check servo wire colours on your servos before plugging in.
 
-## About the .epro file
+## Schematic file
 
-I do not have an EasyEDA project for this build, so there is no `.epro`
-file yet. This SVG + table is the schematic for now.
-
-To make a real `.epro`: open EasyEDA, place Arduino Nano, 4 servos,
-HC-SR04, buzzer and battery, connect them exactly as the table above,
-then export the project and put it in this `docs/` folder.
-Do not upload an empty or fake `.epro` file.
+There is no EasyEDA project for this build. The SVG drawing and the table above are the schematic.

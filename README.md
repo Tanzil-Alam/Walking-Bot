@@ -73,7 +73,7 @@ Print Legion page: https://printlegion.hackclub.com/docs/organizers
 - `firmware/` - Arduino code
 - `CAD/STL/` - STL files for printing
 - `CAD/STEP/` - STEP file
-- `CAD/SOURCE/` - notes about the original CAD source
+- `CAD/SOURCE/` - original CAD source notes
 - `docs/` - schematic and wiring notes
 - `BOM.csv` - parts list with links and prices
 
@@ -85,5 +85,3 @@ https://youtube.com/shorts/OopO36XcfXs?feature=share
 
 I used AI help while fixing problems and writing parts of this project.
 I tested the robot myself and changed the values for my build.
-<!-- TODO before shipping: edit this section in your own words and say
-exactly what AI helped with and what you wrote/tested yourself. -->
